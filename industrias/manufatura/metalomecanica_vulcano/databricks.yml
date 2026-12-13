@@ -1,0 +1,41 @@
+# Metalomecânica Vulcano - Databricks Asset Bundle
+# ERP: Business Central (fonte_erp = bc) ou gerador sintético com o mesmo formato (fonte_erp = sintetico)
+# Fábrica (IoT, produção, manutenção): gerada no Databricks
+bundle:
+  name: metalomecanica_vulcano
+
+include:
+  - resources/*.yml
+
+sync:
+  paths:
+    - .
+    - ../../../bibliotecas/gerador/src
+    - ../../../fontes/business_central
+
+variables:
+  empresa:
+    default: metalomecanica_vulcano
+  catalogo:
+    default: manufatura_dev
+  local_gerido:
+    default: ""
+  fonte_erp:
+    description: "sintetico (sem BC) ou bc (lê o Business Central pela API, ver docs/business_central.md)"
+    default: sintetico
+  empresa_bc:
+    description: Nome da empresa no Business Central
+    default: Metalomecanica Vulcano
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalogo: manufatura_dev
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalogo: manufatura

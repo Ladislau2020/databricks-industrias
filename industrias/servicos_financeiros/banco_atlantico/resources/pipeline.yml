@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    medalhao:
+      name: ${var.empresa} - medalhão (bronze → prata → ouro)
+      catalog: ${var.catalogo}
+      schema: ${var.empresa}_prata
+      serverless: true
+      channel: CURRENT
+      continuous: false
+      libraries:
+        - file:
+            path: ../pipelines/medalhao.py
+      configuration:
+        catalogo: ${var.catalogo}
+        empresa: ${var.empresa}
+      tags:
+        projeto: databricks-industrias
+        empresa: ${var.empresa}

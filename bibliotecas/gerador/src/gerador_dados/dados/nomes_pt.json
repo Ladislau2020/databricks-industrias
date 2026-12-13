@@ -1,0 +1,41 @@
+{
+  "primeiros_nomes": [
+    "Ana", "Beatriz", "Carla", "Daniela", "Eduarda", "Filipa", "Gabriela", "Helena", "Inês", "Joana",
+    "Leonor", "Margarida", "Mariana", "Matilde", "Patrícia", "Rita", "Sara", "Sofia", "Teresa", "Vera",
+    "André", "Bruno", "Carlos", "Diogo", "Eduardo", "Francisco", "Gonçalo", "Henrique", "Hugo", "João",
+    "José", "Luís", "Manuel", "Miguel", "Nuno", "Pedro", "Ricardo", "Rui", "Tiago", "Vasco"
+  ],
+  "apelidos": [
+    "Silva", "Santos", "Ferreira", "Pereira", "Oliveira", "Costa", "Rodrigues", "Martins", "Jesus", "Sousa",
+    "Fernandes", "Gonçalves", "Gomes", "Lopes", "Marques", "Alves", "Almeida", "Ribeiro", "Pinto", "Carvalho",
+    "Teixeira", "Moreira", "Correia", "Mendes", "Nunes", "Soares", "Vieira", "Monteiro", "Cardoso", "Rocha",
+    "Neves", "Coelho", "Cruz", "Cunha", "Pires", "Ramos", "Reis", "Simões", "Antunes", "Matos"
+  ],
+  "localidades": [
+    {"localidade": "Lisboa", "distrito": "Lisboa", "codigo_postal": "1000", "latitude": 38.7223, "longitude": -9.1393, "peso": 18},
+    {"localidade": "Porto", "distrito": "Porto", "codigo_postal": "4000", "latitude": 41.1579, "longitude": -8.6291, "peso": 12},
+    {"localidade": "Vila Nova de Gaia", "distrito": "Porto", "codigo_postal": "4400", "latitude": 41.1239, "longitude": -8.6118, "peso": 6},
+    {"localidade": "Braga", "distrito": "Braga", "codigo_postal": "4700", "latitude": 41.5454, "longitude": -8.4265, "peso": 5},
+    {"localidade": "Coimbra", "distrito": "Coimbra", "codigo_postal": "3000", "latitude": 40.2033, "longitude": -8.4103, "peso": 4},
+    {"localidade": "Aveiro", "distrito": "Aveiro", "codigo_postal": "3800", "latitude": 40.6405, "longitude": -8.6538, "peso": 3},
+    {"localidade": "Setúbal", "distrito": "Setúbal", "codigo_postal": "2900", "latitude": 38.5244, "longitude": -8.8882, "peso": 3},
+    {"localidade": "Sintra", "distrito": "Lisboa", "codigo_postal": "2710", "latitude": 38.8029, "longitude": -9.3817, "peso": 5},
+    {"localidade": "Cascais", "distrito": "Lisboa", "codigo_postal": "2750", "latitude": 38.6979, "longitude": -9.4215, "peso": 3},
+    {"localidade": "Faro", "distrito": "Faro", "codigo_postal": "8000", "latitude": 37.0194, "longitude": -7.9304, "peso": 2},
+    {"localidade": "Évora", "distrito": "Évora", "codigo_postal": "7000", "latitude": 38.5714, "longitude": -7.9135, "peso": 1},
+    {"localidade": "Leiria", "distrito": "Leiria", "codigo_postal": "2400", "latitude": 39.7436, "longitude": -8.8071, "peso": 2},
+    {"localidade": "Viseu", "distrito": "Viseu", "codigo_postal": "3500", "latitude": 40.6566, "longitude": -7.9125, "peso": 2},
+    {"localidade": "Funchal", "distrito": "Madeira", "codigo_postal": "9000", "latitude": 32.6669, "longitude": -16.9241, "peso": 2},
+    {"localidade": "Ponta Delgada", "distrito": "Açores", "codigo_postal": "9500", "latitude": 37.7412, "longitude": -25.6756, "peso": 1},
+    {"localidade": "Guimarães", "distrito": "Braga", "codigo_postal": "4800", "latitude": 41.4425, "longitude": -8.2918, "peso": 2},
+    {"localidade": "Viana do Castelo", "distrito": "Viana do Castelo", "codigo_postal": "4900", "latitude": 41.6932, "longitude": -8.8329, "peso": 1},
+    {"localidade": "Santarém", "distrito": "Santarém", "codigo_postal": "2000", "latitude": 39.2362, "longitude": -8.6859, "peso": 1}
+  ],
+  "ruas": ["Rua", "Avenida", "Travessa", "Largo", "Praça", "Estrada"],
+  "nomes_ruas": [
+    "da Liberdade", "dos Combatentes", "25 de Abril", "da República", "do Comércio", "das Flores", "do Mar",
+    "Almirante Reis", "da Igreja", "Central", "do Sol", "da Estação", "Nova", "dos Pescadores", "da Escola"
+  ],
+  "empresas_prefixos": ["Construções", "Metalúrgica", "Engenharia", "Mobiliário", "Equipamentos", "Indústrias", "Comercial", "Distribuidora", "Serralharia", "Técnica"],
+  "empresas_sufixos": ["Lda", "SA", "& Filhos, Lda", "Unipessoal, Lda"]
+}

@@ -1,0 +1,10 @@
+{
+  "urlBase": "http://bcdemo:7048/BC",
+  "utilizador": "ADMIN",
+  "nomeContainer": "bcdemo",
+  "empresaModelo": "CRONUS Portugal Ltd.",
+  "empresas": {
+    "manufatura": "Metalomecanica Vulcano",
+    "retalho": "Retalho Mar e Serra"
+  }
+}

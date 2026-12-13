@@ -1,0 +1,25 @@
+# Databricks
+.databricks/
+.bundle/
+agente_config.yml
+
+# Segredos e configuração local
+fontes/business_central/scripts/config.json
+fontes/business_central/scripts/logs/
+.env
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Editores e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

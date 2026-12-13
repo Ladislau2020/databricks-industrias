@@ -1,0 +1,35 @@
+# __NOME__ - Databricks Asset Bundle (criado a partir de modelos/empresa)
+bundle:
+  name: __EMPRESA__
+
+include:
+  - resources/*.yml
+
+sync:
+  paths:
+    - .
+    - ../../../bibliotecas/gerador/src
+
+variables:
+  empresa:
+    default: __EMPRESA__
+  catalogo:
+    default: __INDUSTRIA___dev
+  local_gerido:
+    default: ""
+  dominio:
+    description: Módulo de gerador_dados.dominios usado por esta empresa
+    default: __EMPRESA__
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalogo: __INDUSTRIA___dev
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalogo: __INDUSTRIA__

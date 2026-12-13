@@ -1,0 +1,105 @@
+resources:
+  jobs:
+    carga_inicial:
+      name: ${var.empresa} - 1. carga inicial
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: empresa
+          default: ${var.empresa}
+        - name: local_gerido
+          default: ${var.local_gerido}
+        - name: fonte_erp
+          default: ${var.fonte_erp}
+        - name: empresa_bc
+          default: ${var.empresa_bc}
+        - name: perfil
+          default: manufatura
+      tasks:
+        - task_key: configurar
+          notebook_task:
+            notebook_path: ../notebooks/00_configuracao.py
+        - task_key: gerar_fabrica
+          depends_on: [{ task_key: configurar }]
+          notebook_task:
+            notebook_path: ../notebooks/01_dados_iniciais.py
+        - task_key: obter_erp
+          depends_on: [{ task_key: configurar }]
+          notebook_task:
+            notebook_path: ../../../../fontes/business_central/ingestao/obter_erp.py
+        - task_key: pipeline_medalhao
+          depends_on: [{ task_key: gerar_fabrica }, { task_key: obter_erp }]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.medalhao.id}
+        - task_key: treinar_manutencao
+          depends_on: [{ task_key: pipeline_medalhao }]
+          notebook_task:
+            notebook_path: ../ml/01_treinar_manutencao.py
+        - task_key: pontuar_risco
+          depends_on: [{ task_key: treinar_manutencao }]
+          notebook_task:
+            notebook_path: ../ml/02_pontuar_risco.py
+      tags:
+        projeto: databricks-industrias
+        empresa: ${var.empresa}
+
+    dados_incrementais:
+      name: ${var.empresa} - 2. dados incrementais (agendável)
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 */30 * * * ?"   # de 30 em 30 minutos
+        timezone_id: Europe/Lisbon
+        pause_status: PAUSED
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: empresa
+          default: ${var.empresa}
+        - name: fonte_erp
+          default: ${var.fonte_erp}
+        - name: empresa_bc
+          default: ${var.empresa_bc}
+        - name: perfil
+          default: manufatura
+        - name: max_horas
+          default: "48"
+      tasks:
+        - task_key: gerar_fabrica
+          notebook_task:
+            notebook_path: ../notebooks/02_dados_incrementais.py
+        - task_key: obter_erp
+          notebook_task:
+            notebook_path: ../../../../fontes/business_central/ingestao/obter_erp.py
+        - task_key: pipeline_medalhao
+          depends_on: [{ task_key: gerar_fabrica }, { task_key: obter_erp }]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.medalhao.id}
+        - task_key: pontuar_risco
+          depends_on: [{ task_key: pipeline_medalhao }]
+          notebook_task:
+            notebook_path: ../ml/02_pontuar_risco.py
+      tags:
+        projeto: databricks-industrias
+        empresa: ${var.empresa}
+
+    retreino_modelos:
+      name: ${var.empresa} - 3. retreino semanal (manutenção preditiva)
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 5 ? * MON"
+        timezone_id: Europe/Lisbon
+        pause_status: PAUSED
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: empresa
+          default: ${var.empresa}
+      tasks:
+        - task_key: treinar_manutencao
+          notebook_task:
+            notebook_path: ../ml/01_treinar_manutencao.py
+        - task_key: pontuar_risco
+          depends_on: [{ task_key: treinar_manutencao }]
+          notebook_task:
+            notebook_path: ../ml/02_pontuar_risco.py

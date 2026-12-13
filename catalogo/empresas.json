@@ -1,0 +1,39 @@
+{
+  "industrias": {
+    "servicos_financeiros": "Serviços Financeiros",
+    "comunicacoes_media": "Comunicações, Media e Entretenimento",
+    "energia": "Energia e Utilities",
+    "saude": "Saúde e Ciências da Vida",
+    "horizontais": "Horizontais (Nativos Digitais e Marketing)",
+    "manufatura": "Manufatura",
+    "setor_publico": "Setor Público",
+    "retalho_consumo": "Retalho, Bens de Consumo e Viagens"
+  },
+  "empresas": [
+    {"id": "banco_atlantico", "nome": "Banco Atlântico", "industria": "servicos_financeiros", "subvertical": "Banking & Payments", "fonte": "databricks", "estado": "completo"},
+    {"id": "gestora_meridiano", "nome": "Gestora Meridiano", "industria": "servicos_financeiros", "subvertical": "Capital Markets – Buy Side", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "indice_lusitano", "nome": "Índice Lusitano Dados", "industria": "servicos_financeiros", "subvertical": "Capital Markets – Data & Analytic Providers", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "bolsa_iberica", "nome": "Bolsa Ibérica Digital", "industria": "servicos_financeiros", "subvertical": "Capital Markets – Exchanges", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "corretora_tejo", "nome": "Corretora Tejo", "industria": "servicos_financeiros", "subvertical": "Capital Markets – Sell Side", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "seguros_horizonte", "nome": "Seguros Horizonte", "industria": "servicos_financeiros", "subvertical": "Insurance", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "estudios_pixel_norte", "nome": "Estúdios Pixel Norte", "industria": "comunicacoes_media", "subvertical": "Gaming", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "agencia_ondas", "nome": "Agência Ondas", "industria": "comunicacoes_media", "subvertical": "Media Agencies & Advertisers", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "diario_aurora", "nome": "Diário Aurora Media", "industria": "comunicacoes_media", "subvertical": "Media Publishers", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "telcoluso", "nome": "TelcoLuso", "industria": "comunicacoes_media", "subvertical": "Telecom", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "energias_vale_verde", "nome": "Energias Vale Verde", "industria": "energia", "subvertical": "Energy, Utilities & Mining", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "mineracao_serra_alta", "nome": "Mineração Serra Alta", "industria": "energia", "subvertical": "Energy, Utilities & Mining – Mining", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "petroleo_costa_azul", "nome": "Petróleo Costa Azul", "industria": "energia", "subvertical": "Energy, Utilities & Mining – Oil & Gas", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "redes_eletricas_douro", "nome": "Redes Elétricas Douro", "industria": "energia", "subvertical": "Energy, Utilities & Mining – Power and Utilities", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "saude_mais", "nome": "Saúde Mais Seguradora", "industria": "saude", "subvertical": "Healthcare – Payer", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "hospital_sao_rafael", "nome": "Hospital São Rafael", "industria": "saude", "subvertical": "Healthcare – Provider", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "biofarma_estrela", "nome": "BioFarma Estrela", "industria": "saude", "subvertical": "Life Sciences – BioPharma", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "medtech_precisa", "nome": "MedTech Precisa", "industria": "saude", "subvertical": "Life Sciences – MedTech", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "nuvem_rapida", "nome": "Plataforma Nuvem Rápida", "industria": "horizontais", "subvertical": "Digital Natives / Tech", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "marca_viva", "nome": "Marca Viva Marketing", "industria": "horizontais", "subvertical": "Marketing", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "metalomecanica_vulcano", "nome": "Metalomecânica Vulcano", "industria": "manufatura", "subvertical": "Manufacturing", "fonte": "bc", "estado": "completo"},
+    {"id": "agencia_servicos_digitais", "nome": "Agência Nacional de Serviços Digitais", "industria": "setor_publico", "subvertical": "Federal", "fonte": "databricks", "estado": "esqueleto"},
+    {"id": "retalho_mar_serra", "nome": "Retalho Mar & Serra", "industria": "retalho_consumo", "subvertical": "Retail", "fonte": "bc", "estado": "completo"},
+    {"id": "alvorada_bens_consumo", "nome": "Alvorada Bens de Consumo", "industria": "retalho_consumo", "subvertical": "Consumer Goods", "fonte": "bc", "estado": "esqueleto"},
+    {"id": "hoteis_brisa_atlantica", "nome": "Hotéis Brisa Atlântica", "industria": "retalho_consumo", "subvertical": "Travel & Hospitality", "fonte": "databricks", "estado": "esqueleto"}
+  ]
+}

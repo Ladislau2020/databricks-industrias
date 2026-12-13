@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    configurar_plataforma:
+      name: plataforma - configurar catálogos e esquemas
+      description: Cria catálogos por indústria e esquemas bronze/prata/ouro/ml por empresa.
+      parameters:
+        - name: sufixo_catalogo
+          default: ${var.sufixo_catalogo}
+        - name: local_gerido
+          default: ${var.local_gerido}
+        - name: grupo_leitores
+          default: ${var.grupo_leitores}
+      tasks:
+        - task_key: criar_catalogos
+          notebook_task:
+            notebook_path: ../notebooks/criar_catalogos.py
+      tags:
+        projeto: databricks-industrias
+        camada: plataforma

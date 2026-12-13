@@ -1,0 +1,37 @@
+{
+  "empresa": "Metalomecânica Vulcano",
+  "prefixo_artigo": "MV",
+  "categorias": [
+    {"codigo": "MV-CHAPA", "descricao": "Componentes em chapa"},
+    {"codigo": "MV-ESTRUT", "descricao": "Estruturas soldadas"},
+    {"codigo": "MV-MAQ", "descricao": "Peças maquinadas"},
+    {"codigo": "MV-MP", "descricao": "Matérias-primas"}
+  ],
+  "artigos": [
+    {"numero": "MV-1001", "descricao": "Suporte em aço inox 2mm", "categoria": "MV-CHAPA", "preco_venda": 18.5, "custo": 9.2, "popularidade": 9},
+    {"numero": "MV-1002", "descricao": "Painel lateral quinado 3mm", "categoria": "MV-CHAPA", "preco_venda": 42.0, "custo": 21.5, "popularidade": 6},
+    {"numero": "MV-1003", "descricao": "Caixa elétrica estanque IP65", "categoria": "MV-CHAPA", "preco_venda": 65.0, "custo": 31.0, "popularidade": 5},
+    {"numero": "MV-1004", "descricao": "Tampa perfurada em alumínio", "categoria": "MV-CHAPA", "preco_venda": 23.9, "custo": 11.0, "popularidade": 7},
+    {"numero": "MV-1005", "descricao": "Calha técnica galvanizada 2m", "categoria": "MV-CHAPA", "preco_venda": 15.4, "custo": 7.1, "popularidade": 8},
+    {"numero": "MV-1006", "descricao": "Esquadro de fixação reforçado", "categoria": "MV-CHAPA", "preco_venda": 4.8, "custo": 2.0, "popularidade": 10},
+    {"numero": "MV-2001", "descricao": "Estrutura base para máquina", "categoria": "MV-ESTRUT", "preco_venda": 890.0, "custo": 520.0, "popularidade": 2},
+    {"numero": "MV-2002", "descricao": "Pórtico soldado 3x2m", "categoria": "MV-ESTRUT", "preco_venda": 1450.0, "custo": 860.0, "popularidade": 1},
+    {"numero": "MV-2003", "descricao": "Grade de proteção industrial", "categoria": "MV-ESTRUT", "preco_venda": 210.0, "custo": 118.0, "popularidade": 4},
+    {"numero": "MV-2004", "descricao": "Escada de acesso com guarda", "categoria": "MV-ESTRUT", "preco_venda": 640.0, "custo": 360.0, "popularidade": 2},
+    {"numero": "MV-2005", "descricao": "Plataforma metálica modular", "categoria": "MV-ESTRUT", "preco_venda": 1180.0, "custo": 700.0, "popularidade": 1},
+    {"numero": "MV-3001", "descricao": "Veio maquinado Ø40", "categoria": "MV-MAQ", "preco_venda": 76.0, "custo": 35.0, "popularidade": 5},
+    {"numero": "MV-3002", "descricao": "Flange torneada DN100", "categoria": "MV-MAQ", "preco_venda": 54.0, "custo": 24.0, "popularidade": 6},
+    {"numero": "MV-3003", "descricao": "Casquilho em bronze", "categoria": "MV-MAQ", "preco_venda": 12.5, "custo": 5.5, "popularidade": 8},
+    {"numero": "MV-3004", "descricao": "Engrenagem de dentes retos M2", "categoria": "MV-MAQ", "preco_venda": 98.0, "custo": 46.0, "popularidade": 3},
+    {"numero": "MV-3005", "descricao": "Bloco de suporte de rolamento", "categoria": "MV-MAQ", "preco_venda": 37.0, "custo": 17.0, "popularidade": 6},
+    {"numero": "MV-9001", "descricao": "Chapa aço S235 2mm (kg)", "categoria": "MV-MP", "preco_venda": 1.6, "custo": 1.05, "popularidade": 0},
+    {"numero": "MV-9002", "descricao": "Chapa inox 304 2mm (kg)", "categoria": "MV-MP", "preco_venda": 5.2, "custo": 3.6, "popularidade": 0},
+    {"numero": "MV-9003", "descricao": "Barra redonda aço C45 Ø50 (kg)", "categoria": "MV-MP", "preco_venda": 2.1, "custo": 1.4, "popularidade": 0},
+    {"numero": "MV-9004", "descricao": "Arame de soldadura MIG (kg)", "categoria": "MV-MP", "preco_venda": 4.5, "custo": 2.9, "popularidade": 0},
+    {"numero": "MV-9005", "descricao": "Tinta epóxi industrial (l)", "categoria": "MV-MP", "preco_venda": 14.0, "custo": 8.5, "popularidade": 0}
+  ],
+  "fornecedores": [
+    "Aços do Norte, SA", "Inox Ibérica, Lda", "Soldaduras Técnicas, Lda", "Tintas Industriais Vale, Lda", "Metais Atlântico, SA"
+  ],
+  "num_clientes": 40
+}

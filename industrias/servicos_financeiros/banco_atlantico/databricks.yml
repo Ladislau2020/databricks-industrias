@@ -1,0 +1,43 @@
+# Banco Atlântico - Databricks Asset Bundle
+# Implementar:  databricks bundle deploy -t dev
+# Carga inicial: databricks bundle run carga_inicial -t dev
+bundle:
+  name: banco_atlantico
+
+include:
+  - resources/*.yml
+
+# A biblioteca partilhada de geração de dados é sincronizada com o projeto.
+sync:
+  paths:
+    - .
+    - ../../../bibliotecas/gerador/src
+
+variables:
+  empresa:
+    default: banco_atlantico
+  catalogo:
+    description: Catálogo Unity Catalog da indústria
+    default: servicos_financeiros_dev
+  local_gerido:
+    description: (Opcional) MANAGED LOCATION do catálogo, se o metastore não tiver armazenamento por omissão
+    default: ""
+  endpoint_llm:
+    description: Endpoint de Foundation Model usado pelo agente (tem de suportar tool calling)
+    default: databricks-claude-sonnet-4-5
+  warehouse_id:
+    description: SQL warehouse usado pelo agente para chamar as funções UC (vazio = escolhe automaticamente)
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalogo: servicos_financeiros_dev
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalogo: servicos_financeiros

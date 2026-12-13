@@ -1,0 +1,38 @@
+# Bundle da plataforma: cria catálogos, esquemas e volumes de TODAS as empresas
+# a partir de catalogo/empresas.json. Corre-se uma vez (ou sempre que se
+# acrescenta uma empresa). Os bundles de cada empresa também criam os seus
+# próprios objetos, por isso este passo é opcional mas dá uma visão global.
+bundle:
+  name: plataforma
+
+include:
+  - resources/*.yml
+
+sync:
+  paths:
+    - .
+    - ../catalogo
+
+variables:
+  sufixo_catalogo:
+    description: Sufixo acrescentado ao nome de cada catálogo (ex. "_dev")
+    default: "_dev"
+  local_gerido:
+    description: (Opcional) MANAGED LOCATION para novos catálogos, se o metastore não tiver armazenamento por omissão
+    default: ""
+  grupo_leitores:
+    description: (Opcional) Grupo a quem dar USE CATALOG/SELECT nos catálogos
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      sufixo_catalogo: "_dev"
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      sufixo_catalogo: ""

@@ -1,0 +1,9 @@
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  # Em prod, mudar para retalho_consumo
+  - name: CATALOGO
+    value: retalho_consumo_dev
+  - name: EMPRESA
+    value: retalho_mar_serra

@@ -1,0 +1,45 @@
+# Retalho Mar & Serra - Databricks Asset Bundle
+# ERP (artigos, fornecedores, compras, vendas online): Business Central ou gerador sintético
+# Lojas (POS), stock, promoções e site: gerados no Databricks
+# App de reposição: Databricks Apps (Streamlit)
+bundle:
+  name: retalho_mar_serra
+
+include:
+  - resources/*.yml
+
+sync:
+  paths:
+    - .
+    - ../../../bibliotecas/gerador/src
+    - ../../../fontes/business_central
+
+variables:
+  empresa:
+    default: retalho_mar_serra
+  catalogo:
+    default: retalho_consumo_dev
+  local_gerido:
+    default: ""
+  fonte_erp:
+    description: "sintetico (sem BC) ou bc (lê o Business Central pela API)"
+    default: sintetico
+  empresa_bc:
+    default: Retalho Mar e Serra
+  warehouse_id:
+    description: SQL warehouse usado pela App (por omissão procura o warehouse com este nome)
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalogo: retalho_consumo_dev
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalogo: retalho_consumo

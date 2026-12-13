@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gerador-dados"
+version = "0.1.0"
+description = "Geradores de dados sintéticos (PT) para os projetos databricks-industrias"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+testes = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gerador_dados = ["dados/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

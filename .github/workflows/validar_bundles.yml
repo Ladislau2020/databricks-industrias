@@ -1,0 +1,31 @@
+name: validar bundles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sem credenciais do Databricks
+        if: env.DATABRICKS_HOST == ''
+        run: echo "Defina o segredo DATABRICKS_HOST (e um service principal) para validar os bundles."
+      - uses: databricks/setup-cli@main
+        if: env.DATABRICKS_HOST != ''
+      - name: databricks bundle validate (todos os bundles)
+        if: env.DATABRICKS_HOST != ''
+        run: |
+          set -e
+          for f in $(find . -name databricks.yml -not -path "./modelos/*"); do
+            d=$(dirname "$f"); echo "::group::$d"
+            (cd "$d" && databricks bundle validate -t dev)
+            echo "::endgroup::"
+          done

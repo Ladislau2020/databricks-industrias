@@ -1,0 +1,55 @@
+name: testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gerador:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bibliotecas/gerador
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest
+      - run: pytest -q
+
+  sintaxe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compilar todos os ficheiros Python (notebooks, pipelines, apps)
+        run: python -m compileall -q industrias fontes plataforma modelos bibliotecas
+      - name: Validar JSON e YAML
+        run: |
+          pip install pyyaml
+          python - <<'EOF'
+          import json, pathlib, yaml
+          for p in pathlib.Path(".").rglob("*.json"):
+              json.loads(p.read_text(encoding="utf-8-sig"))
+          for p in list(pathlib.Path(".").rglob("*.yml")) + list(pathlib.Path(".").rglob("*.yaml")):
+              yaml.safe_load(p.read_text(encoding="utf-8"))
+          print("JSON e YAML válidos")
+          EOF
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analisar sintaxe dos scripts PowerShell
+        shell: powershell
+        run: |
+          $erros = 0
+          Get-ChildItem -Recurse -Include *.ps1, *.psm1 | ForEach-Object {
+            $e = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$e) | Out-Null
+            if ($e) { $erros += $e.Count; $e | ForEach-Object { Write-Host "$($_.Extent.File):$($_.Extent.StartLineNumber) $($_.Message)" } }
+          }
+          if ($erros) { exit 1 } else { Write-Host 'Scripts PowerShell sem erros de sintaxe' }

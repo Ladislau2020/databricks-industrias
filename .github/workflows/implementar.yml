@@ -1,0 +1,44 @@
+name: implementar bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      projeto:
+        description: Pasta do bundle
+        required: true
+        type: choice
+        options:
+          - plataforma
+          - industrias/servicos_financeiros/banco_atlantico
+          - industrias/manufatura/metalomecanica_vulcano
+          - industrias/retalho_consumo/retalho_mar_serra
+      alvo:
+        description: Target do bundle
+        required: true
+        default: dev
+        type: choice
+        options: [dev, prod]
+      correr_carga_inicial:
+        description: Correr o job carga_inicial depois do deploy
+        type: boolean
+        default: false
+
+jobs:
+  implementar:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.alvo }}
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.projeto }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: databricks bundle validate -t ${{ inputs.alvo }}
+      - run: databricks bundle deploy -t ${{ inputs.alvo }}
+      - if: inputs.correr_carga_inicial && inputs.projeto != 'plataforma'
+        run: databricks bundle run carga_inicial -t ${{ inputs.alvo }}
